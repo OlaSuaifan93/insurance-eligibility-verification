@@ -1,0 +1,13 @@
+fastapi #backend api
+uvicorn[standard] # Runs the api server 
+streamlit # Frontend app dashboard app
+pytesseract # Optical Character Recognition (OCR) tool for extracting text from images, to extract text from insurance cards
+opencv-python # Computer vision library for image processing and manipulation, to preprocess images before OCR
+pillow # Python Imaging Library (PIL) fork for image processing
+pydantic # Data validation and settings management using Python type annotations
+pydantic-settings # Settings management for Pydantic, data validation schemas, and environment variable parsing
+python-multipart # Parse multipart/form-data requests, used for file uploads
+requests # HTTP library for making requests to external APIs
+python-dotenv # Read key-value pairs from a .env file and set them as environment variables
+pytest # Testing framework for Python to automate tests
+pytesseract # Optical Character Recognition (OCR) tool for extracting text from images, to extract text from insurance cards
