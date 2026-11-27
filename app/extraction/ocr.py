@@ -41,7 +41,7 @@ def extract_text(image_path: str) -> str:
 
     extracted_text = pytesseract.image_to_string(
         processed_image,
-        config="--psm 6"
+        config="--psm 11"  # Sparse text with OSD (Orientation and Script Detection)
     )
 
     return extracted_text.strip()
@@ -52,3 +52,44 @@ OCR only recognizes text. It does not yet understand
 to the subscriber. That will be our next
  module: parser.py
 '''
+
+
+def extract_text_with_positions(image_path: str) -> list:
+    """
+    Extract recognized words and their bounding-box coordinates.
+    """
+
+    processed_image = preprocess_image(image_path)
+
+    results = pytesseract.image_to_data(
+        processed_image,
+        config="--psm 11",
+        output_type=pytesseract.Output.DICT
+    )
+
+    extracted_words = []
+
+    for i, word in enumerate(results["text"]):
+        word = word.strip()
+
+        if not word:
+            continue
+
+        try:
+            confidence = float(results["conf"][i])
+        except ValueError:
+            continue
+
+        if confidence < 0:
+            continue
+
+        extracted_words.append({
+            "text": word,
+            "x": results["left"][i],
+            "y": results["top"][i],
+            "width": results["width"][i],
+            "height": results["height"][i],
+            "confidence": confidence
+        })
+
+    return extracted_words
